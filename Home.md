@@ -28,6 +28,8 @@ cache  CACHEDIR.TAG  index  src
 
 # ~/cargo
 
+the example is the cargo itself, the tool coming with the rust toolchain, since we hack on it.
+
 ```
 [nixos@nixos:~/cargo]$ du -sh target/
 2.3G    target/
