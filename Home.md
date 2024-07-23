@@ -42,3 +42,22 @@ CACHEDIR.TAG  debug
 [nixos@nixos:~/cargo]$ ls target/debug/
 build  cargo  cargo.d  deps  examples  incremental  libcargo.d  libcargo.rlib
 ```
+
+# Plan
+
+libnix backend in cargo needs to get these things working:
+
+* no use of ~/.cargo, everything in /nix/store
+* target/debug/* needs to come from /nix/store, eventually symlinked or transparently from the store
+
+figure out what these are: 
+
+* target/debug/build
+* target/debug/.fingerprint
+
+finally:
+
+* get a crate compiled without dependencies
+* get one with nested dependencies
+* get one with c library usage (like cargo itself)
+
