@@ -13,16 +13,28 @@ https://github.com/nixcloud/cargo/tree/libnix-0.79.0
 
 https://github.com/Anillc/nixrs/pull/1
 
-# ~/.cargo content
+# ~/.cargo
 
 ```
-[nix-shell:~/nix]$ ls -lathr ~/.cargo
-total 200K
--rwxr-x---  1 nixos users    0 Apr 11 15:33 .package-cache
-drwxr-x---  5 nixos users 4.0K Apr 11 15:33 registry
--rwxr-x---  1 nixos users    0 Apr 11 15:33 .package-cache-mutate
-drwxr-x---  4 nixos users 4.0K Jul 11 14:53 git
--rwxr-x---  1 nixos users 180K Jul 23 09:29 .global-cache
-drwxr-x---  4 nixos users 4.0K Jul 23 09:29 .
-drwxr-x--- 19 nixos users 4.0K Jul 23 11:18 ..
+[nixos@nixos:~/cargo]$ du -sh ~/.cargo
+239M    /home/nixos/.cargo
+
+[nixos@nixos:~/cargo]$ ls ~/.cargo/
+registry
+
+[nixos@nixos:~/cargo]$ ls ~/.cargo/registry/
+cache  CACHEDIR.TAG  index  src
+```
+
+# ~/cargo
+
+```
+[nixos@nixos:~/cargo]$ du -sh target/
+2.3G    target/
+
+[nixos@nixos:~/cargo]$ ls target/
+CACHEDIR.TAG  debug
+
+[nixos@nixos:~/cargo]$ ls target/debug/
+build  cargo  cargo.d  deps  examples  incremental  libcargo.d  libcargo.rlib
 ```
