@@ -53,7 +53,7 @@ libnix backend in cargo needs to get these things working:
 figure out what these are: 
 
 * target/debug/build
-* target/debug/.fingerprint
+* target/debug/.fingerprint -> https://doc.rust-lang.org/nightly/nightly-rustc/cargo/core/compiler/fingerprint/index.html
 
 finally:
 
