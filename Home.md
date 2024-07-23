@@ -64,8 +64,46 @@ dep-lib-der  invoked.timestamp  lib-der  lib-der.json
 [nixos@nixos:~/cargo]$ cat target/debug/.fingerprint/der-d0714c795318982b/lib-der
 6b2cf10d51d11828
 
-[nixos@nixos:~/cargo]$ cat target/debug/.fingerprint/der-d0714c795318982b/lib-der.json
-{"rustc":18217185010275080438,"features":"[\"alloc\", \"oid\", \"pem\", \"std\", \"zeroize\"]","declared_features":"","target":4346314333490370059,"profile":12206360443249279867,"path":16879011525611689376,"deps":[[1724196337906130016,"pem_rfc7468",false,5466269655917579261],[2676387858222833023,"const_oid",false,2852573652909154018],[15098350142499636151,"zeroize",false,14469829910961900562]],"local":[{"CheckDepInfo":{"dep_info":"debug/.fingerprint/der-d0714c795318982b/dep-lib-der"}}],"rustflags":[],"metadata":12456048820742377390,"config":2202906307356721367,"compile_kind":0}
+[nixos@nixos:~/cargo]$ cat target/debug/.fingerprint/der-d0714c795318982b/lib-der.json  | jq
+{
+  "rustc": 18217185010275080438,
+  "features": "[\"alloc\", \"oid\", \"pem\", \"std\", \"zeroize\"]",
+  "declared_features": "",
+  "target": 4346314333490370059,
+  "profile": 12206360443249279867,
+  "path": 16879011525611689376,
+  "deps": [
+    [
+      1724196337906130016,
+      "pem_rfc7468",
+      false,
+      5466269655917579261
+    ],
+    [
+      2676387858222833023,
+      "const_oid",
+      false,
+      2852573652909154018
+    ],
+    [
+      15098350142499636151,
+      "zeroize",
+      false,
+      14469829910961900562
+    ]
+  ],
+  "local": [
+    {
+      "CheckDepInfo": {
+        "dep_info": "debug/.fingerprint/der-d0714c795318982b/dep-lib-der"
+      }
+    }
+  ],
+  "rustflags": [],
+  "metadata": 12456048820742377390,
+  "config": 2202906307356721367,
+  "compile_kind": 0
+}
 
 [nixos@nixos:~/cargo]$ cat target/debug/.fingerprint/der-d0714c795318982b/dep-lib-der
 ```
