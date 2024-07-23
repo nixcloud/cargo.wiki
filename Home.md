@@ -10,7 +10,9 @@ We start with rust/cargo on linux to make it work with nix as backend, see https
 
 https://github.com/nixcloud/cargo/tree/libnix-0.79.0
 
-both folders ~/.cargo and carto/target have been removed and then a `cargo build` in ~/cargo will fill these.
+both folders `~/.cargo` and `carto/target` have been removed and then a `cargo build` in `~/cargo` will create and fill these.
+
+Let's see what is in them!
 
 ## ~/.cargo
 
