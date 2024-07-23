@@ -7,13 +7,15 @@ https://lastlog.de/blog/libnix_roadmap.html#cargo-with-nix-support
 
 https://github.com/NixOS/nix/pull/8699
 
+https://github.com/Anillc/nixrs/pull/1
+
 # Working branch
 
 https://github.com/nixcloud/cargo/tree/libnix-0.79.0
 
-https://github.com/Anillc/nixrs/pull/1
+both folders ~/.cargo and carto/target have been removed and then a `cargo build` in ~/cargo will fill these.
 
-# ~/.cargo
+## ~/.cargo
 
 ```
 [nixos@nixos:~/cargo]$ du -sh ~/.cargo
@@ -26,7 +28,7 @@ registry
 cache  CACHEDIR.TAG  index  src
 ```
 
-# ~/cargo
+## ~/cargo
 
 the example is the cargo itself, the tool coming with the rust toolchain, since we hack on it.
 
