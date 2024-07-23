@@ -116,6 +116,7 @@ finally:
 
 # how nix builds rust packages ATM
 
+* https://github.com/cargo2nix/cargo2nix
 * https://github.com/nix-community/crate2nix
 * https://github.com/nix-community/carnix (obsoleted by create2nix)
 * https://github.com/anirudhb/rust2nix
