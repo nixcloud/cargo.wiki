@@ -140,3 +140,8 @@ Where do we need to grab the compilation results that we want to move into the n
 https://docs.rs/cargo/latest/src/cargo/core/compiler/build_runner/mod.rs.html#135
 
 Can we just use the [`Compilation`](https://docs.rs/cargo/latest/cargo/core/compiler/struct.Compilation.html) outcome?
+
+With Rust nightly we can see build plan:
+```shell
+cargo build -Z unstable-options --build-plan | jq
+```
