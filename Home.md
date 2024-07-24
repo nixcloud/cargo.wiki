@@ -4,6 +4,8 @@ libnix: We start with **rust/cargo** on linux to make it work with nix as backen
 
 we could have a `.envrc`/`direnv` like concept in the cargo based project dir. When you enter the directory `/home/joachim/myrustproject` you will see the rust tools like: `cargo-clippy` / `cargo-fmt` / `cargo` / `rust-analyzer` / `rust-gdb` / `rust-lldb` / `rustc` / `rustdoc` / `rustfmt`. When you leave this directory the tools won't be in the shell anymore.
 
+But it should be a subset of `use flake` or `use shell` of `direnv` as this could add more dependencies than needed.
+
 The same set of tools will be used by cargo when spawning a build, this gives use reproducability in builds since this might require more than just cargo/rustc. For instance a c compiler or some other useful third-party tool.
 
 See also:
