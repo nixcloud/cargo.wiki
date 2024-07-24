@@ -138,3 +138,5 @@ bcx.ws.packages.packages; // HashMap<PackageId, LazyCell<Package>>
 Where do we need to grab the compilation results that we want to move into the nix store?
 
 https://docs.rs/cargo/latest/src/cargo/core/compiler/build_runner/mod.rs.html#135
+
+Can we just use the [`Compilation`](https://docs.rs/cargo/latest/cargo/core/compiler/struct.Compilation.html) outcome?
