@@ -120,3 +120,16 @@ finally:
 * https://github.com/nix-community/crate2nix
 * https://github.com/nix-community/carnix (obsoleted by create2nix)
 * https://github.com/anirudhb/rust2nix
+
+## BuildContext
+Some fields that might be interesting:
+
+```rust
+let bcx : BuildContext = create_bcx(ws, options, &interner)? // Line 153 in cargo/ops/cargo_compile/mod.rs
+bcx.ws.gctx.home_path;
+bcx.ws.gctx.cwd;
+bcx.ws.gctx.ws_roots;
+bcx.ws.current_manifest;
+bcx.ws.packages.gctx;
+bcx.ws.packages.packages; // HashMap<PackageId, LazyCell<Package>>
+```
