@@ -10,7 +10,7 @@ We start with rust/cargo on linux to make it work with nix as backend, see https
 
 https://github.com/nixcloud/cargo/tree/libnix-0.79.0
 
-both folders `~/.cargo` and `carto/target` have been removed and then a `cargo build` in `~/cargo` will create and fill these.
+parts of both folders `~/.cargo` and `target` have been replaced by the nix store.
 
 Let's see what is in them!
 
@@ -27,9 +27,9 @@ registry
 cache  CACHEDIR.TAG  index  src
 ```
 
-## ~/cargo
+## cargo/target
 
-the example is the cargo itself, the tool coming with the rust toolchain, since we hack on it.
+The example is the cargo project itself, the tool coming with the rust toolchain, since we hack on it.
 
 ```
 [nixos@nixos:~/cargo]$ du -sh target/
