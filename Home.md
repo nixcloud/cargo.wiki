@@ -133,3 +133,8 @@ bcx.ws.current_manifest;
 bcx.ws.packages.gctx;
 bcx.ws.packages.packages; // HashMap<PackageId, LazyCell<Package>>
 ```
+## Compilation outcomes
+
+Where do we need to grab the compilation results that we want to move into the nix store?
+
+https://docs.rs/cargo/latest/src/cargo/core/compiler/build_runner/mod.rs.html#135
