@@ -37,6 +37,18 @@ See also:
 * https://github.com/NixOS/nix/pull/8699
 * https://github.com/Anillc/nixrs/pull/1
 
+# Example usages of cargo/crates
+
+Rust only crate: 
+* https://doc.rust-lang.org/rust-by-example/crates.html
+
+Rust+C: Bundling c code in the create:
+* https://github.com/stainless-steel/sqlite3-sys
+
+Rust+C: External dependencies from the system:
+* https://doc.rust-lang.org/cargo/reference/manifest.html#the-links-field
+* https://github.com/rust-lang/git2-rs/tree/master/libgit2-sys
+
 # Working branch
 
 https://github.com/nixcloud/cargo/tree/libnix-0.79.0
