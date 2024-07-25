@@ -10,6 +10,7 @@ So every crate could have a `build-environment.nix` like:
 ```
 { lib, stdenv, pkgs, rust, rustPkgs  }:
 {
+    ...
     buildInputs = [
         rust
         pkg-config
@@ -19,7 +20,19 @@ So every crate could have a `build-environment.nix` like:
 ```
 
 A `flake.nix` can:
+```
+..
 
+  brotli_decompressor_1_3_1_ = { dependencies?[], buildDependencies?[], features?[] }: buildRustCrate {
+    crateName = "brotli-decompressor";
+    version = "1.3.1";
+    authors = [ "Daniel Reiter Horn <danielrh@dropbox.com>" "The Brotli Authors" ];
+    sha256 = "022g69q1xzwdj0130qm3fa4qwpn4q1jx3lc8yz0v0v201p7bm8fb";
+    crateBin = [ {  name = "brotli-decompressor"; } ];
+    inherit dependencies buildDependencies features;
+  };
+
+```
 
 
 When you enter the directory `/home/joachim/myrustproject` you will see the rust tools like: `cargo-clippy` / `cargo-fmt` / `cargo` / `rust-analyzer` / `rust-gdb` / `rust-lldb` / `rustc` / `rustdoc` / `rustfmt`. When you leave this directory the tools won't be in the shell anymore.
