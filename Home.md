@@ -4,6 +4,32 @@ libnix: We start with **rust/cargo** on linux to make it work with nix as backen
 
 we could have a `.envrc`/`direnv` like concept with a file **build-environment.nix** in the cargo based project dir. When you enter the directory `/home/joachim/myrustproject` you will see the rust tools like: `cargo-clippy` / `cargo-fmt` / `cargo` / `rust-analyzer` / `rust-gdb` / `rust-lldb` / `rustc` / `rustdoc` / `rustfmt`. When you leave this directory the tools won't be in the shell anymore.
 
+```
+{ lib, stdenv, pkgs } :
+{
+          rustPkgs = pkgs.rustBuilder.makePackageSet {
+            rustVersion = "1.79.0";
+            packageFun = import ./Cargo.nix;
+          };
+          rust = pkgs.rust-bin.fromRustupToolchainFile ./rust-toolchain.toml;
+buildInputs = [
+              rust
+              cargo-zigbuild           # required for static musl builds
+              packages.mytrunk
+              git
+              tig
+              pkg-config
+              just                     # task runner
+              nodePackages.tailwindcss # build CSS files
+              nodejs                   # required to install tailwind plugins
+              pandoc                   # required to process markdown files
+              texliveMedium            # required to generate PDF reports
+              librsvg                  # required to render SVG image
+              openssl                  # required for cargo-edit
+            ] ++ platform_packages;
+}
+```
+
 This **myrustproject** specific `.envrc` should only contain the bare minimum to describe the environment needed for the rust project. So a flake could make use to build an output from the rust project but if said flake could contain several rust projects and each would have a specific definition of rust compiler settings.
 
 The same set of tools will be used by cargo when spawning a build, this gives use reproducability in builds since this might require more than just cargo/rustc. For instance a c compiler or some other useful third-party tool.
