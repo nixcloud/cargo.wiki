@@ -6,12 +6,14 @@ we could have a `.envrc`/`direnv` like concept with a file **build-environment.n
 
 In your top level project you have a `flake.nix`:
 
+```
 { lib, stdenv, pkgs, rust }:
 {
     rustPkgs = pkgs.rustBuilder.makePackageSet {
         rustVersion = "1.79.0";
     };
 }
+```
 
 So every crate could have a `build-environment.nix` like:
 ```
