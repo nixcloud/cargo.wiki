@@ -1,6 +1,6 @@
 # Motivation
 
-libnix: We start with **rust/cargo** on linux to make it work with nix as backend:
+libnix: Make `cargo` use nix internally as a backend using the [nix c interface](https://github.com/NixOS/nix/pull/8699)
 
 we could have a `.envrc`/`direnv` like concept with a file **build-environment.nix** in the cargo based project dir. When you enter the directory `/home/joachim/myrustproject` you will see the rust tools like: `cargo-clippy` / `cargo-fmt` / `cargo` / `rust-analyzer` / `rust-gdb` / `rust-lldb` / `rustc` / `rustdoc` / `rustfmt`. When you leave this directory the tools won't be in the shell anymore.
 
@@ -55,6 +55,7 @@ Rust+C: External dependencies from the system:
 * https://github.com/nix-community/crate2nix
 * https://github.com/nix-community/carnix (obsoleted by create2nix)
 * https://github.com/anirudhb/rust2nix
+* nixpkgs: `buildRustCrate = callPackage ../build-support/rust/build-rust-crate { };`
 
 
 # Working branch
