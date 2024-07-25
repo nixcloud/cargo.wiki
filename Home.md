@@ -16,7 +16,6 @@ we could have a `.envrc`/`direnv` like concept with a file **build-environment.n
         cargo-zigbuild           # required for static musl builds
         packages.mytrunk
         pkg-config
-        just                     # task runner
         openssl                  # required for cargo-edit
     ];
 }
