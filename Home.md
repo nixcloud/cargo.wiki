@@ -57,9 +57,11 @@ Rust+C: External dependencies from the system:
 * nixpkgs: `buildRustCrate = callPackage ../build-support/rust/build-rust-crate { };`
 * https://github.com/mozilla/nixpkgs-mozilla
 * https://github.com/oxalica/rust-overlay
+* https://github.com/nix-community/fenix
 
 * https://github.com/nix-community/carnix (obsoleted by create2nix)
 * https://github.com/nixcloud/nixcrates (obsolete)
+
 # Working branch
 
 https://github.com/nixcloud/cargo/tree/libnix-0.79.0
