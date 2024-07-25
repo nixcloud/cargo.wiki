@@ -4,21 +4,24 @@ libnix: We start with **rust/cargo** on linux to make it work with nix as backen
 
 we could have a `.envrc`/`direnv` like concept with a file **build-environment.nix** in the cargo based project dir. When you enter the directory `/home/joachim/myrustproject` you will see the rust tools like: `cargo-clippy` / `cargo-fmt` / `cargo` / `rust-analyzer` / `rust-gdb` / `rust-lldb` / `rustc` / `rustdoc` / `rustfmt`. When you leave this directory the tools won't be in the shell anymore.
 
-```
-{ lib, stdenv, pkgs } :
+In your top level project you have a `flake.nix`:
+
+{ lib, stdenv, pkgs, rust }:
 {
     rustPkgs = pkgs.rustBuilder.makePackageSet {
         rustVersion = "1.79.0";
     };
-    rust = pkgs.rust-bin.fromRustupToolchainFile ./rust-toolchain.toml;
+}
+
+So every crate could have a `build-environment.nix` like:
+```
+{ lib, stdenv, pkgs, rust, rustPkgs  }:
+{
     buildInputs = [
         rust
-        cargo-zigbuild           # required for static musl builds
-        packages.mytrunk
         pkg-config
         openssl                  # required for cargo-edit
     ];
-}
 }
 ```
 
