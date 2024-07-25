@@ -2,7 +2,9 @@
 
 libnix: Make `cargo` use nix internally as a backend using the [nix c interface](https://github.com/NixOS/nix/pull/8699).
 
-we could have a file **build-environment.nix** in the project project dir. This nix file implements a nix function which is passed in a rust toolchain and nixpkgs so it can use nix to access c-libraries. A central `flake.nix` can use overrides to change the rust toolchain for all crates in this project. Each crate dependency can also have a **build-environment.nix** for individual dependencies.
+since the toolchain is a fixpoint and we benefit if that is small (having only the bare minimum needed to compile/link the crates/program) we need to have a **build-environment.nix** in the project's project dir. This **build-environment.nix** is similar to a callPackage file, a nix function which is passed in a rust toolchain and basically pkgs so it can use nix to access the compiler and c-libraries. 
+
+A central `flake.nix` can use overrides to change the rust toolchain for all crates in this project. Each crate dependency can also have a **build-environment.nix** for individual dependencies.
 
 So every crate could have a `build-environment.nix` like:
 ```
