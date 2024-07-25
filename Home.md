@@ -7,26 +7,26 @@ we could have a `.envrc`/`direnv` like concept with a file **build-environment.n
 ```
 { lib, stdenv, pkgs } :
 {
-          rustPkgs = pkgs.rustBuilder.makePackageSet {
-            rustVersion = "1.79.0";
-            packageFun = import ./Cargo.nix;
-          };
-          rust = pkgs.rust-bin.fromRustupToolchainFile ./rust-toolchain.toml;
-buildInputs = [
-              rust
-              cargo-zigbuild           # required for static musl builds
-              packages.mytrunk
-              git
-              tig
-              pkg-config
-              just                     # task runner
-              nodePackages.tailwindcss # build CSS files
-              nodejs                   # required to install tailwind plugins
-              pandoc                   # required to process markdown files
-              texliveMedium            # required to generate PDF reports
-              librsvg                  # required to render SVG image
-              openssl                  # required for cargo-edit
-            ] ++ platform_packages;
+    rustPkgs = pkgs.rustBuilder.makePackageSet {
+        rustVersion = "1.79.0";
+    };
+    rust = pkgs.rust-bin.fromRustupToolchainFile ./rust-toolchain.toml;
+    buildInputs = [
+        rust
+        cargo-zigbuild           # required for static musl builds
+        packages.mytrunk
+        git
+        tig
+        pkg-config
+        just                     # task runner
+        nodePackages.tailwindcss # build CSS files
+        nodejs                   # required to install tailwind plugins
+        pandoc                   # required to process markdown files
+        texliveMedium            # required to generate PDF reports
+        librsvg                  # required to render SVG image
+        openssl                  # required for cargo-edit
+    ];
+}
 }
 ```
 
