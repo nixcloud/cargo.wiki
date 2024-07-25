@@ -49,6 +49,14 @@ Rust+C: External dependencies from the system:
 * https://doc.rust-lang.org/cargo/reference/manifest.html#the-links-field
 * https://github.com/rust-lang/git2-rs/tree/master/libgit2-sys
 
+# Build creates using nix abstractions
+
+* https://github.com/cargo2nix/cargo2nix
+* https://github.com/nix-community/crate2nix
+* https://github.com/nix-community/carnix (obsoleted by create2nix)
+* https://github.com/anirudhb/rust2nix
+
+
 # Working branch
 
 https://github.com/nixcloud/cargo/tree/libnix-0.79.0
@@ -157,12 +165,6 @@ finally:
 * get one with nested dependencies
 * get one with c library usage (like cargo itself)
 
-# how nix builds rust packages ATM
-
-* https://github.com/cargo2nix/cargo2nix
-* https://github.com/nix-community/crate2nix
-* https://github.com/nix-community/carnix (obsoleted by create2nix)
-* https://github.com/anirudhb/rust2nix
 
 ## BuildContext
 Some fields that might be interesting:
