@@ -2,18 +2,7 @@
 
 libnix: Make `cargo` use nix internally as a backend using the [nix c interface](https://github.com/NixOS/nix/pull/8699).
 
-we could have a `.envrc`/`direnv` like concept with a file **build-environment.nix** in the cargo based project dir. When you enter the directory `/home/joachim/myrustproject` you will see the rust tools like: `cargo-clippy` / `cargo-fmt` / `cargo` / `rust-analyzer` / `rust-gdb` / `rust-lldb` / `rustc` / `rustdoc` / `rustfmt`. When you leave this directory the tools won't be in the shell anymore.
-
-In your top level project you have a `flake.nix`:
-
-```
-{ lib, stdenv, pkgs, rust }:
-{
-    rustPkgs = pkgs.rustBuilder.makePackageSet {
-        rustVersion = "1.79.0";
-    };
-}
-```
+we could have a file **build-environment.nix** in the project project dir. This nix file implements a nix function which is passed in a rust toolchain and nixpkgs so it can use nix to access c-libraries. A central `flake.nix` can use overrides to change the rust toolchain for all crates in this project. Each crate dependency can also have a **build-environment.nix** for individual dependencies.
 
 So every crate could have a `build-environment.nix` like:
 ```
@@ -26,6 +15,21 @@ So every crate could have a `build-environment.nix` like:
     ];
 }
 ```
+
+A `flake.nix` can:
+
+
+
+When you enter the directory `/home/joachim/myrustproject` you will see the rust tools like: `cargo-clippy` / `cargo-fmt` / `cargo` / `rust-analyzer` / `rust-gdb` / `rust-lldb` / `rustc` / `rustdoc` / `rustfmt`. When you leave this directory the tools won't be in the shell anymore.
+
+In your top level project you have a `flake.nix`:
+
+```
+... FIXME override rust with overlay so we can pick rust version per project
+
+```
+
+
 
 This **myrustproject** specific `.envrc` should only contain the bare minimum to describe the environment needed for the rust project. So a flake could make use to build an output from the rust project but if said flake could contain several rust projects and each would have a specific definition of rust compiler settings.
 
