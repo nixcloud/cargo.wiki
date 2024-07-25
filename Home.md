@@ -15,15 +15,8 @@ we could have a `.envrc`/`direnv` like concept with a file **build-environment.n
         rust
         cargo-zigbuild           # required for static musl builds
         packages.mytrunk
-        git
-        tig
         pkg-config
         just                     # task runner
-        nodePackages.tailwindcss # build CSS files
-        nodejs                   # required to install tailwind plugins
-        pandoc                   # required to process markdown files
-        texliveMedium            # required to generate PDF reports
-        librsvg                  # required to render SVG image
         openssl                  # required for cargo-edit
     ];
 }
