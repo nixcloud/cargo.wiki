@@ -1,22 +1,17 @@
 # Motivation
 
-libnix: Make `cargo` use nix internally as a backend using the [nix c interface](https://github.com/NixOS/nix/pull/8699).
+libnix: make `cargo` use nix internally as a backend using the [nix c interface](https://github.com/NixOS/nix/pull/8699).
 
-since the toolchain is a fixpoint and we benefit if that is small (having only the bare minimum needed to compile/link the crates/program) we need to have a **build-environment.nix** in the project's project dir. This **build-environment.nix** is similar to a callPackage file, a nix function which is passed in a rust toolchain and basically pkgs so it can use nix to access the compiler and c-libraries. 
+since the toolchain is a fixpoint and we benefit if that is small (having only the bare minimum needed to compile/link the crates/program) we need to have a **crate-env.nix** in the project's project dir. This **crate-env.nix** is similar to a callPackage file, a nix function which is passed in a rust toolchain and basically pkgs so it can use nix to access the compiler and c-libraries. 
 
-A central `flake.nix` can use overrides to change the rust toolchain for all crates in this project. Each crate dependency can also have a **build-environment.nix** for individual dependencies.
+A central `flake.nix` can use overrides to change the rust toolchain for all crates in this project. Each crate dependency can also have a **crate-env.nix** for individual dependencies.
 
-So every crate could have a `build-environment.nix` like:
+So every crate could have a `crate-env.nix` like `pkgs/build-support/rust/build-rust-crate/default.nix`:
 
 ```nix
-  brotli_decompressor_1_3_1_ = { dependencies?[], buildDependencies?[], features?[] }: buildRustCrate {
-    crateName = "brotli-decompressor";
-    version = "1.3.1";
-    authors = [ "Daniel Reiter Horn <danielrh@dropbox.com>" "The Brotli Authors" ];
-    sha256 = "022g69q1xzwdj0130qm3fa4qwpn4q1jx3lc8yz0v0v201p7bm8fb";
-    crateBin = [ {  name = "brotli-decompressor"; } ];
-    inherit dependencies buildDependencies features;
-  };
+buildCrateEnv = import ./build-crate.nix {
+  inherit lib stdenv mkRustcDepArgs mkRustcFeatureArgs rust;
+};
 ```
 
 which calls `pkgs/build-support/rust/build-rust-crate/default.nix`:
