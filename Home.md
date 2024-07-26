@@ -7,7 +7,8 @@ since the toolchain is a fixpoint and we benefit if that is small (having only t
 A central `flake.nix` can use overrides to change the rust toolchain for all crates in this project. Each crate dependency can also have a **build-environment.nix** for individual dependencies.
 
 So every crate could have a `build-environment.nix` like:
-```
+
+```nix
   brotli_decompressor_1_3_1_ = { dependencies?[], buildDependencies?[], features?[] }: buildRustCrate {
     crateName = "brotli-decompressor";
     version = "1.3.1";
