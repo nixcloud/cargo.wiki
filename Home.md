@@ -20,7 +20,8 @@ So every crate could have a `build-environment.nix` like:
 ```
 
 which calls `pkgs/build-support/rust/build-rust-crate/default.nix`:
-```
+
+```nix
 # Code for buildRustCrate, a Nix function that builds Rust code, just
 # like Cargo, but using Nix instead.
 #
