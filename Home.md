@@ -8,21 +8,6 @@ A central `flake.nix` can use overrides to change the rust toolchain for all cra
 
 So every crate could have a `build-environment.nix` like:
 ```
-{ lib, stdenv, pkgs, rust, rustPkgs  }:
-{
-    ...
-    buildInputs = [
-        rust
-        pkg-config
-        openssl                  # required for cargo-edit
-    ];
-}
-```
-
-A `flake.nix` can:
-```
-..
-
   brotli_decompressor_1_3_1_ = { dependencies?[], buildDependencies?[], features?[] }: buildRustCrate {
     crateName = "brotli-decompressor";
     version = "1.3.1";
@@ -31,6 +16,33 @@ A `flake.nix` can:
     crateBin = [ {  name = "brotli-decompressor"; } ];
     inherit dependencies buildDependencies features;
   };
+```
+
+which calls xxx:
+```
+# Code for buildRustCrate, a Nix function that builds Rust code, just
+# like Cargo, but using Nix instead.
+#
+# This can be useful for deploying packages with NixOps, and to share
+# binary dependencies between projects.
+
+{ lib, stdenv, defaultCrateOverrides, fetchCrate, rustc, rust, cargo, jq }:
+
+let
+    # This doesn't appear to be officially documented anywhere yet.
+    # See https://github.com/rust-lang-nursery/rust-forge/issues/101.
+    target_os = if stdenv.hostPlatform.isDarwin
+      then "macos"
+      else stdenv.hostPlatform.parsed.kernel.name;
+...
+```
+
+
+A `flake.nix` can:
+```
+
+
+
 
 ```
 
