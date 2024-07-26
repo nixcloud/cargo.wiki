@@ -4,7 +4,9 @@ libnix: make `cargo` use nix internally as a backend using the [nix c interface]
 
 since the toolchain is a fixpoint and we benefit if that is small (having only the bare minimum needed to compile/link the crates/program) we need to have a **crate-env.nix** in the project's project dir. This **crate-env.nix** is similar to a callPackage file, a nix function which is passed in a rust toolchain and basically pkgs so it can use nix to access the compiler and c-libraries. 
 
-A central `flake.nix` can use overrides to change the rust toolchain for all crates in this project. Each crate dependency can also have a **crate-env.nix** for individual dependencies.
+A central `flake.nix` can use _overrides_ to change the _rust toolchain_ for all crates in a single project. 
+
+A rust project can have a **crate-env.nix** for individual toolchain overrides, which are uniformly used for all crates in the same project.
 
 So every crate could have a `crate-env.nix` like `pkgs/build-support/rust/build-rust-crate/default.nix`:
 
